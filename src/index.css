@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 232 235 242;
+  --paper: 255 255 255;
+  --ink: 18 21 43;
+  --mist: 85 91 115;
+  --blue: 51 85 255;
+  --bar: 18 21 43;
+  --frame-from: 201 213 255;
+  --frame-to: 241 233 255;
+  --dot: rgba(18, 21, 43, 0.13);
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: 11 14 26;
+  --paper: 20 24 48;
+  --ink: 238 240 250;
+  --mist: 163 169 194;
+  --blue: 88 115 255;
+  --bar: 28 33 66;
+  --frame-from: 31 43 120;
+  --frame-to: 68 48 127;
+  --dot: rgba(255, 255, 255, 0.07);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased transition-colors duration-300;
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  ::selection {
+    @apply bg-blue text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue;
+    outline-style: solid;
+  }
+}
+
+@layer components {
+  .frame-bg {
+    background-image: linear-gradient(
+      135deg,
+      rgb(var(--frame-from)),
+      rgb(var(--frame-to))
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
